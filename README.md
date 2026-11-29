@@ -4,9 +4,11 @@ A custom 404 for the haX.baby 404 Hackathon. Theme: **The Last Transmission**.
 
 Every address that does not exist on this site is a frequency on a radio station that went off the air. The page is the receiver. **The address you typed becomes part of the broadcast.**
 
-- Live site: `https://YOUR-SITE.vercel.app` (fill in)
-- A broken link that lands on the 404: `https://YOUR-SITE.vercel.app/this-does-not-exist`
-- Nested example: `https://YOUR-SITE.vercel.app/a/b/c/nowhere`
+- Live site: `https://dead-air-404.vercel.app`
+- A broken link that lands on the 404: `https://dead-air-404.vercel.app/this-does-not-exist`
+- Nested example: `https://dead-air-404.vercel.app/a/b/c/nowhere`
+- Repo: https://github.com/NITISH-027/dead-air-404
+- Status: VERIFIED on 29 Nov 2026 by the author (curl.exe on the live broken URL): status 404, 6,967 bytes (same size as the local 404.html), and the body contains our title "Page not found | Station 404 FM, off the air" and the noscript line. Not yet checked on a real phone or with a screen reader. The malformed-encoding case below is still unverified.
 
 ## What it does
 
@@ -42,20 +44,20 @@ Open `http://localhost:8080/anything-you-like`. `serve.py` is a small standard-l
 
 ```
 ./test.sh http://127.0.0.1:8080
-./test.sh https://YOUR-SITE.vercel.app
+./test.sh https://dead-air-404.vercel.app
 ```
 
 Windows PowerShell:
 
 ```
-.\test.ps1 https://YOUR-SITE.vercel.app
+.\test.ps1 https://dead-air-404.vercel.app
 ```
 
 By hand:
 
 ```
-curl.exe -I https://YOUR-SITE.vercel.app/this-does-not-exist
-curl.exe -I https://YOUR-SITE.vercel.app/a/b/c/nope
+curl.exe -I https://dead-air-404.vercel.app/this-does-not-exist
+curl.exe -I https://dead-air-404.vercel.app/a/b/c/nope
 ```
 
 Both should start with `HTTP/2 404`. In a browser: DevTools, Network, reload an invented URL, and read the Status of the first (document) row.
@@ -112,3 +114,6 @@ Built with AI assistance (Instinct). See `AI-DISCLOSURE.md` for the exact split.
 - No-JS fallback: plain text with a way home. Language chips and the asked-path line only show with JS.
 - Print view: black on white, one page, title, message, home link.
 - Layout space is reserved so the page does not shift when JS runs (CLS 0).
+
+## Known platform behaviour
+A malformed %-encoded path such as `/bad%E0%A4%A` may get a 400 from the hosting platform before our page is reached. This is not verified as Vercel behaviour yet (only observed once by the author, not diagnosed). The tests report it as a note, not a failure.
