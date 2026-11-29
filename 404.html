@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>Page not found | Station 404 FM, off the air</title>
+<meta name="description" content="This address could not be found. Tune the receiver to recover the last transmission, or go back to the station.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23ff5a4a'/%3E%3C/svg%3E">
+<script>document.documentElement.className="js"</script>
+<link rel="preload" href="/assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<style>
+/* Critical fallback: if /style.css or /app.js ever fail, the page is still readable and the way home still works. */
+html{background:#0d0c0b;color:#ebe6d6}
+body{margin:0;font:18px/1.5 system-ui,sans-serif}
+a{color:#ebe6d6}
+</style>
+</head>
+<body class="lost">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="strip" role="banner">
+  <span class="rec" aria-hidden="true"></span>
+  <span class="strip-name">STATION 404 FM</span>
+  <span class="strip-state">OFF AIR</span>
+</header>
+
+<main id="main" class="wrap">
+  <div class="lang" id="lang-box" role="group" aria-label="Language" hidden>
+    <button type="button" class="chip" data-lang="en" aria-pressed="true" lang="en">English</button>
+    <button type="button" class="chip" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+    <button type="button" class="chip" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+  </div>
+
+  <h1 id="title"><span data-i18n="title">Page not found</span></h1>
+  <p class="plain" id="plain"><span data-i18n="plain">This address could not be found.</span></p>
+  <p class="asked" id="asked-line" hidden><span data-i18n="asked">You asked for:</span> <code id="asked-path">/</code></p>
+
+  <p class="home-row">
+    <a class="home" id="home" href="/"><span data-i18n="home">Back to the station (home)</span></a>
+  </p>
+
+  <p class="back" id="ref-wrap" hidden><a id="ref-back" href="/"></a></p>
+
+  <p class="maybe" id="maybe" hidden></p>
+
+  <noscript>
+    <p class="plain">Station 404 FM went off the air. The receiver needs JavaScript. The way home still works: <a href="/">go to the station</a>.</p>
+  </noscript>
+
+  <section class="receiver" id="receiver" aria-labelledby="rx-title" hidden>
+    <h2 id="rx-title"><span data-i18n="rx">Last transmission</span></h2>
+    <p class="hint" id="hint"><span data-i18n="hint">Tune the dial. A message from the night operator is hiding in the static.</span></p>
+
+    <div class="dial" id="dial">
+      <div class="scale" id="scale" aria-hidden="true"></div>
+      <label class="sr" for="tuner">Tuning, in megahertz</label>
+      <input id="tuner" type="range" min="880" max="1080" step="1" value="980" aria-describedby="hint">
+    </div>
+
+    <div class="readout" aria-hidden="true">
+      <span class="mhz"><b id="freq">98.0</b> MHz</span>
+      <span class="meter"><i id="meter-bar"></i></span>
+      <span id="signal-word">no signal</span>
+    </div>
+
+    <div class="msg-box">
+      <canvas id="noise" width="160" height="90" aria-hidden="true"></canvas>
+      <p class="msg" id="msg" aria-hidden="true"></p>
+    </div>
+    <p class="sr" id="msg-full"></p>
+    <p class="know" id="know"></p>
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+
+    <div class="controls">
+      <button type="button" class="btn" id="skip"><span data-i18n="skip">Skip to the message</span></button>
+      <button type="button" class="btn" id="sound" aria-pressed="false"><span id="sound-label">Sound: off</span></button>
+      <button type="button" class="btn" id="slip"><span data-i18n="slip">Save transmission slip</span></button>
+    </div>
+    <p class="fine" id="slip-note" hidden></p>
+  </section>
+  <section class="extras" id="extras" aria-labelledby="ex-title" hidden>
+    <h2 id="ex-title"><span data-i18n="tbh">Toolbox</span></h2>
+    <div class="toolrow">
+      <button type="button" class="btn tbtn" id="tb-report" aria-expanded="false" aria-controls="panel-report"><span data-i18n="tbReport">Broken-link report</span></button>
+      <button type="button" class="btn tbtn" id="tb-morse" aria-expanded="false" aria-controls="panel-morse" hidden><span data-i18n="tbMorse">Morse code</span></button>
+      <button type="button" class="btn tbtn" id="tb-game" aria-expanded="false" aria-controls="panel-game"><span data-i18n="tbGame">Find the ghost station</span></button>
+      <button type="button" class="btn tbtn" id="speak" aria-pressed="false" hidden><span id="speak-label">Read it to me</span></button>
+      <a class="btn tbtn" href="/kit"><span data-i18n="tbKit">Use Dead Air on your site</span></a>
+    </div>
+    <div class="panel" id="panel-report" role="region" aria-labelledby="tb-report" hidden>
+      <p data-i18n="reportIntro">Send this to whoever runs the page that linked here. The text stays in your browser until you paste it somewhere.</p>
+      <p><button type="button" class="btn" id="ref-copy" data-i18n="refcopy">Copy a broken-link report</button></p>
+      <p class="fine" id="ref-note" hidden></p>
+      <code class="report" id="ref-report" hidden></code>
+    </div>
+    <div class="panel" id="panel-game" role="region" aria-labelledby="tb-game" hidden>
+      <p data-i18n="gIntro">A ghost station is hiding on this dial. Tune until the meter says hot, then lock it in. Arrow keys tune, Enter or Space locks.</p>
+      <p><button type="button" class="btn" id="g-start"><span id="g-start-label">Start</span></button></p>
+      <div id="g-run" hidden>
+        <div class="gmeter" aria-hidden="true"><i id="g-bar"></i></div>
+        <p class="gword"><span id="g-word"></span> <span class="fine" id="g-time"></span></p>
+        <p><button type="button" class="btn" id="g-lock" data-i18n="gLock">Lock this frequency</button> <button type="button" class="btn" id="g-skip" data-i18n="gSkip">Skip and show me</button></p>
+      </div>
+      <p class="gres" id="g-result" hidden></p>
+      <p class="sr" id="g-live" role="status" aria-live="polite"></p>
+    </div>
+    <div class="panel" id="panel-morse" role="region" aria-labelledby="tb-morse" hidden>
+      <p class="mh" id="morse-h">Your address in Morse code</p>
+      <code class="report" id="morse-code" role="img"></code>
+      <p><button type="button" class="btn" id="morse" aria-pressed="false"><span id="morse-label">Hear it in Morse (sound)</span></button></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="foot-links">Every missing address is a different dead frequency. Same address, same transmission. <a class="fi" href="/">Station index</a> &middot; <a class="fm" href="/weather/moon">Lunar forecast</a></p>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

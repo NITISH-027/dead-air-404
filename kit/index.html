@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Dead Air kit | Station 404 FM</title>
+<meta name="description" content="How to put the Dead Air 404 page on your own static site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23ebe6d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="strip"><span class="rec" aria-hidden="true" style="background:#ebe6d6"></span><span class="strip-name">STATION 404 FM</span><span class="strip-state" style="color:#ebe6d6">KIT</span></header>
+<main id="main" class="wrap">
+  <h1>Put Dead Air on your own site</h1>
+  <p class="plain">This is a plain static project. There is no package to install. You copy files and check the status code.</p>
+  <div class="card">
+    <h2>1. Copy these files</h2>
+    <p>From this project into the root of your site:</p>
+<pre>404.html
+style.css
+app.js
+assets/   (grain.jpg, desk.webp, dial.webp)</pre>
+    <p>Optional: <code>index.html</code> and <code>weather/moon/index.html</code> are example real pages. If your own site has a home page, keep yours and edit the <code>ROUTES</code> list at the top of <code>app.js</code> so "Did you mean" suggests your real pages.</p>
+  </div>
+  <div class="card">
+    <h2>2. Make your host answer 404</h2>
+    <p>The file must be served for missing paths with HTTP status 404, not 200. On Vercel a <code>404.html</code> at the output root does this with no config. Do not add a rewrite like <code>/* to /index.html</code>; it turns every missing page into a 200.</p>
+  </div>
+  <div class="card">
+    <h2>3. Check it</h2>
+    <p>Both lines must print 404. Use a nested path too, because the page is served at the typed URL.</p>
+<pre>curl -s -o /dev/null -w "%{http_code}\n" https://YOUR-SITE/nope
+curl -s -o /dev/null -w "%{http_code}\n" https://YOUR-SITE/a/b/c/nope</pre>
+    <p>This project also ships <code>test.sh</code> and <code>test.ps1</code>, which run the full set.</p>
+  </div>
+  <div class="card">
+    <h2>Limits, plainly</h2>
+    <p>Hosts differ. Paths such as <code>/api</code> can get the platform's own 404. The Tamil and Hindi text is an AI draft. The code uses root-absolute URLs, so the files must sit at the site root. It is MIT licensed, see <code>LICENSE</code>.</p>
+  </div>
+  <p class="home-row"><a class="home" href="/">Back to the station (home)</a></p>
+</main>
+<footer class="foot"><p>Station 404 FM. The Dead Air kit, written for this project.</p></footer>
+</body>
+</html>
